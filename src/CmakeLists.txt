@@ -1,0 +1,61 @@
+
+
+add_subdirectory(bibliotecas/FreeRTOS)
+set(HABILITAR_FREERTOS 1)
+add_subdirectory(bibliotecas/Wifi)
+add_subdirectory(bibliotecas/NTPCliente)
+add_subdirectory(bibliotecas/PortaSerial)
+add_subdirectory(bibliotecas/CartaoSD)
+add_subdirectory(bibliotecas/ClienteHttp)
+add_subdirectory(bibliotecas/u8g2pico)
+add_subdirectory(bibliotecas/Aht10)
+add_subdirectory(bibliotecas/BH1750)
+add_subdirectory(bibliotecas/RelogioDS3231)
+add_subdirectory(bibliotecas/AT24C32)
+add_subdirectory(bibliotecas/GeradorHash)
+add_subdirectory(bibliotecas/PWM)
+add_subdirectory(bibliotecas/Acionador)
+add_subdirectory(bibliotecas/Minebash)
+
+
+file(GLOB FONTES
+	"${CMAKE_CURRENT_LIST_DIR}/tarefas/*.cpp"
+	"${CMAKE_CURRENT_LIST_DIR}/tarefas/*.c"
+	"${CMAKE_CURRENT_LIST_DIR}/*.cpp"
+	"${CMAKE_CURRENT_LIST_DIR}/*.c"
+)
+
+
+target_sources(main PRIVATE ${FONTES})
+
+target_include_directories(main PRIVATE
+	${CMAKE_CURRENT_LIST_DIR}
+	${CMAKE_CURRENT_LIST_DIR}/tarefas/
+)
+
+target_link_libraries(main
+        pico_stdlib
+		pico_time
+		pico_sync
+        FreeRTOS
+        Wifi
+		ClienteHttp
+        PortaSerial
+        NTPCliente  
+		CartaoSD
+		u8g2pico		
+		Aht10
+		BH1750
+		RelogioDS3231
+		hardware_pwm
+		hardware_timer
+		hardware_irq
+		AT24C32
+		GeradorHash
+		PWM
+		Acionador
+		MineBash
+)
+
+target_link_options(main PRIVATE -Wl,--print-memory-usage)
+
